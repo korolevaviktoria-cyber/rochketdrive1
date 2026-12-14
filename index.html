@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Drive — стратегия премиального проката в Москве</title>
+<meta name="description" content="Демонстрация стратегии Rocket Drive: ниша спорткаров, аудитория, конкуренты, маркетинг-микс, бюджет, график и инвест-модель. Работает без сервера.">
+<style>
+/* ============ БАЗА ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#09090b; --bg-2:#0e0e10; --panel:#131316; --panel-2:#1a1a1e;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+  --text:#f4f4f5; --muted:#a6a6ad; --dim:#77777f;
+  --accent:#fbbf24; --accent-2:#f59e0b; --accent-soft:rgba(251,191,36,.12);
+  --good:#34d399; --bad:#f87171; --info:#60a5fa;
+  --r:16px; --r-sm:12px;
+  --maxw:1120px;
+  --shadow:0 24px 50px -30px rgba(0,0,0,.9);
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.2;margin:0;font-weight:600;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+::selection{background:rgba(251,191,36,.3)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#111;padding:10px 16px;z-index:99;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.small{font-size:13px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ============ ШАПКА ============ */
+.topbar{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:rgba(9,9,11,.86);backdrop-filter:blur(14px)}
+.topbar-in{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:700;letter-spacing:.02em;white-space:nowrap;font-size:15px}
+.brand span{color:var(--accent)}
+.brand em{font-style:normal;font-weight:400;color:var(--dim);margin-left:8px;font-size:13px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;font-size:13px;color:var(--muted);padding:7px 11px;border-radius:999px;border:1px solid transparent;transition:.18s}
+.nav a:hover{color:var(--text);border-color:var(--line-2)}
+.nav a.is-active{color:var(--accent);border-color:rgba(251,191,36,.4);background:var(--accent-soft)}
+.topbar-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* ============ КНОПКИ ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:11px;font-size:14px;font-weight:600;border:1px solid transparent;transition:.18s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#111;border-color:var(--accent)}
+.btn-primary:hover{background:#fcd34d;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line-2);color:var(--muted);font-size:14px}
+.icon-btn:hover{color:var(--bad);border-color:rgba(248,113,113,.5)}
+
+/* ============ ХИРО ============ */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:64px 0 56px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(700px 380px at 12% -10%,rgba(251,191,36,.16),transparent 65%),
+    radial-gradient(620px 340px at 92% 8%,rgba(96,165,250,.12),transparent 60%);
+  pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(60% 60% at 50% 0%,#000,transparent 80%);
+  pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  border:1px solid rgba(251,191,36,.35);background:var(--accent-soft);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);margin-top:20px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:18px;font-size:clamp(15px,1.5vw,18px);color:var(--muted);max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:var(--r-sm);padding:14px}
+.stat b{display:block;font-size:22px;color:var(--text);letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--dim);line-height:1.4;display:block;margin-top:3px}
+.hero-visual{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#151518,#0c0c0e);padding:18px;box-shadow:var(--shadow)}
+.hero-visual svg{width:100%;height:auto}
+.hero-visual-cap{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--dim)}
+
+/* ============ СЕКЦИИ ============ */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-head .eyebrow{margin-bottom:14px}
+.sec-head h2{font-size:clamp(24px,3vw,34px)}
+.sec-head p{margin-top:12px;color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:20px}
+.card h3{font-size:16px}
+.card p{margin-top:8px;font-size:14px;color:var(--muted)}
+.card.accent{border-color:rgba(251,191,36,.32);background:linear-gradient(160deg,rgba(251,191,36,.09),rgba(251,191,36,.02))}
+.callout{margin-top:16px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.06);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.callout b{color:var(--accent)}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+
+/* ============ ТАБЛИЦЫ ============ */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:13px 16px;font-size:14px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600;background:rgba(255,255,255,.02)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--text)}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.b-good{background:rgba(52,211,153,.14);color:#6ee7b7}
+.b-mid{background:rgba(251,191,36,.14);color:#fcd34d}
+.b-bad{background:rgba(248,113,113,.14);color:#fca5a5}
+.b-info{background:rgba(96,165,250,.14);color:#93c5fd}
+
+/* ============ СПИСКИ ============ */
+.list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.list li{position:relative;padding-left:20px;font-size:14px;color:var(--muted)}
+.list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.list li b{color:var(--text);font-weight:600}
+
+/* ============ ПЕРСОНЫ ============ */
+.persona .tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.persona h4{margin-top:10px;font-size:16px}
+.persona .role{font-size:13px;color:var(--accent);margin-top:2px}
+.persona dl{margin-top:12px;display:grid;gap:9px}
+.persona dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.persona dd{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* ============ БЮДЖЕТ ============ */
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;gap:6px}
+.bar-top{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.bar-top b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#f97316)}
+.quarters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.quarter{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;background:var(--panel)}
+.quarter .q{font-size:12px;color:var(--dim);letter-spacing:.06em}
+.quarter .v{font-size:20px;font-weight:600;margin-top:4px}
+.quarter .p{font-size:12.5px;color:var(--accent);margin-top:2px}
+.quarter .d{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* ============ ГАНТ ============ */
+.gantt{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:16px;overflow-x:auto}
+.gantt-inner{min-width:760px}
+.gantt-head{display:grid;grid-template-columns:240px 1fr;gap:12px;align-items:end;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.months span{text-align:center;font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.g-group{margin-top:14px}
+.g-group > h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.g-row{display:grid;grid-template-columns:240px 1fr;gap:12px;align-items:center;padding:5px 0}
+.g-label{font-size:13px;color:var(--muted)}
+.g-track{position:relative;display:grid;grid-template-columns:repeat(12,1fr);height:26px;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px calc(100%/12))}
+.g-bar{height:16px;align-self:center;border-radius:6px;background:linear-gradient(90deg,rgba(251,191,36,.9),rgba(249,115,22,.85));box-shadow:0 0 18px -6px rgba(251,191,36,.7)}
+.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.mile{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;background:var(--panel)}
+.mile b{display:block;font-size:18px;color:var(--accent)}
+.mile span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* ============ ДЕК ============ */
+.deck{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.deck-top .t{font-size:13px;color:var(--muted)}
+.deck-controls{display:flex;align-items:center;gap:8px}
+.deck-dots{display:flex;gap:5px}
+.deck-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);padding:0;transition:.18s}
+.deck-dots button.is-on{background:var(--accent);transform:scale(1.25)}
+.slide{display:none;padding:26px 26px 30px}
+.slide.is-active{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.deck.deck-open .slide{display:block;border-bottom:1px solid var(--line)}
+.deck.deck-open .slide:last-child{border-bottom:0}
+.slide-kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.slide h3{font-size:clamp(20px,2.4vw,28px);margin-top:10px}
+.slide > p{margin-top:12px;color:var(--muted);font-size:14.5px;max-width:72ch}
+.slide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.slide-grid.three{grid-template-columns:repeat(3,1fr)}
+.slide .card{background:var(--panel-2)}
+
+/* ============ КАЛЬКУЛЯТОР ============ */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.calc-panel{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;background:var(--panel-2)}
+.calc-panel h4{font-size:14px;margin-bottom:12px}
+.field{display:block;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field .fl{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--dim);margin-bottom:5px}
+.field .fl b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);height:20px}
+input[type=number],input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:#0c0c0e;color:var(--text);
+  font-size:14px;font-family:inherit;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(251,191,36,.14)}
+input::placeholder,textarea::placeholder{color:#5b5b63}
+textarea{resize:vertical;min-height:76px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(255,255,255,.02)}
+.res span{font-size:11.5px;color:var(--dim);display:block}
+.res b{font-size:19px;display:block;margin-top:3px;letter-spacing:-.02em}
+.res.hi{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.res.hi b{color:var(--accent)}
+.compare{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--muted)}
+.compare b{color:var(--text)}
+
+/* ============ ВОРОНКА ============ */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.stats-row .stat b{font-size:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;color:var(--muted);transition:.15s}
+.chip:hover{color:var(--text)}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600}
+.spacer{flex:1}
+.prospect{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;background:var(--panel);margin-bottom:10px}
+.prospect-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.prospect h4{font-size:15px}
+.prospect .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.prospect-actions{display:flex;gap:8px;align-items:center}
+.prospect-actions select{width:auto;min-width:150px;padding:8px 30px 8px 10px;font-size:13px}
+.prospect-next{display:grid;grid-template-columns:1fr 170px;gap:8px;margin-top:10px}
+.empty{border:1px dashed var(--line-2);border-radius:var(--r-sm);padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:6px}
+
+/* ============ ФОРМЫ ============ */
+.form-card{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--panel)}
+.form-card h3{font-size:17px}
+.form-card > p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.form-grid .full{grid-column:1/-1}
+label .lbl{display:block;font-size:12px;letter-spacing:.04em;color:var(--dim);margin-bottom:5px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:14px 0}
+.consent input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent);flex-shrink:0}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;display:none}
+.msg.ok{display:block;background:rgba(52,211,153,.1);color:#6ee7b7;border:1px solid rgba(52,211,153,.3)}
+.msg.err{display:block;background:rgba(248,113,113,.1);color:#fca5a5;border:1px solid rgba(248,113,113,.3)}
+.saved{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);padding:16px;margin-top:18px}
+.saved-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.saved-head h4{font-size:14px}
+.saved-list{display:grid;gap:8px}
+.saved-item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:13px}
+.saved-item .t{color:var(--dim);font-size:11.5px}
+
+/* ============ МОДАЛКА / ТОСТ ============ */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.modal-card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.modal-card h3{font-size:18px}
+.modal-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.modal-close{position:absolute;top:14px;right:14px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:70;background:#18181b;border:1px solid var(--line-2);
+  color:var(--text);padding:11px 18px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ ДЕМО-БАННЕР ============ */
+.demo-note{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(96,165,250,.28);background:rgba(96,165,250,.07);border-radius:var(--r-sm);padding:14px 16px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.demo-note b{color:#93c5fd}
+.demo-note .ico{flex-shrink:0;font-size:16px;line-height:1.4}
+
+/* ============ ФУТЕР ============ */
+footer{padding:40px 0 56px;color:var(--dim);font-size:13px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-in b{color:var(--muted)}
+.print-only{display:none}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:32px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .quarters,.milestones{grid-template-columns:repeat(2,1fr)}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .calc{grid-template-columns:1fr}
+  .slide-grid.three{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  section{padding:44px 0}
+  .hero{padding:44px 0 40px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .quarters,.milestones,.stats-row{grid-template-columns:1fr 1fr}
+  .slide{padding:20px 18px 24px}
+  .slide-grid,.slide-grid.three{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .prospect-next{grid-template-columns:1fr}
+  .topbar-in{gap:10px}
+  .brand em{display:none}
+  .gantt-head,.g-row{grid-template-columns:1fr}
+  .g-label{padding-bottom:2px}
+  .gantt-head{border-bottom:0;padding-bottom:0}
+  .months{display:none}
+}
+
+/* ============ ПЕЧАТЬ ============ */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#111!important;font-size:11.5pt}
+  .topbar,.hero-visual,.hero-cta,.no-print,.deck-controls,.deck-dots,.demo-note,.toolbar,.modal,.toast,.prospect-actions,.prospect-next,.btn{display:none!important}
+  section{padding:18px 0;border-bottom:1px solid #e5e5e5;break-inside:auto}
+  .hero{padding:0 0 18px}
+  .hero h1{font-size:26pt}
+  .lead,.muted,.dim,.card p,.sec-head p,td,th,.slide > p{color:#333!important}
+  .card,.table-wrap,.gantt,.prospect,.form-card,.saved,.quarter,.mile,.res,.calc-panel{
+    background:#fff!important;border-color:#d4d4d8!important;box-shadow:none!important;break-inside:avoid}
+  .eyebrow,.badge,.b-good,.b-mid,.b-bad,.b-info,.slide-kicker,.quarter .p,.mile b{color:#111!important;background:#f4f4f5!important}
+  h1,h2,h3,h4,b,strong,.stat b,.res b{color:#111!important}
+  .bar{background:#eee!important}
+  .bar i,.g-bar{background:#999!important;box-shadow:none!important}
+  .gantt{background:#fff!important}
+  .deck{border:0}
+  .slide{display:block!important;padding:12px 0;border-bottom:1px solid #e5e5e5}
+  .print-only{display:block}
+  a{color:#111!important}
+  .hero-stats .stat{background:#fff!important;border-color:#d4d4d8!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="topbar no-print">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">Rocket <span>Drive</span><em>демо-версия</em></a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#plan" data-nav>План</a>
+      <a href="#niche" data-nav>Ниша</a>
+      <a href="#audience" data-nav>Аудитория</a>
+      <a href="#competitors" data-nav>Конкуренты</a>
+      <a href="#marketing" data-nav>Маркетинг</a>
+      <a href="#budget" data-nav>Бюджет</a>
+      <a href="#timeline" data-nav>График</a>
+      <a href="#investors" data-nav>Инвесторам</a>
+      <a href="#pipeline" data-nav>Воронка</a>
+      <a href="#leads" data-nav>Заявки</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" type="button" data-share>Поделиться</button>
+      <button class="btn btn-primary btn-sm" type="button" data-print>PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="print-only wrap" style="padding-top:18px">
+    <p style="font-size:10pt;color:#666">Rocket Drive · маркетинговая стратегия и инвест-модель · Москва · демонстрационная версия</p>
+  </div>
+
+  <!-- ХИРО -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">Маркетинговый план · Москва · 12 месяцев</span>
+        <h1>Премиальный прокат, который <em>работает на нишу</em>, а не на всех</h1>
+        <p class="lead">
+          Rocket Drive — прокат спорткаров и премиальных электромобилей для событий и контента.
+          Ниже полная стратегия: аудитория, конкуренты, маркетинг-микс, бюджет 6 млн ₽, график
+          и модель инвест-парка, в которой владельцы передают нам автомобили под управление.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#investors">Инвест-презентация</a>
+          <a class="btn btn-ghost" href="#budget">Бюджет и график</a>
+          <a class="btn btn-ghost" href="#pipeline">Открыть воронку</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>20</b><span>авто в инвест-парке за 12 месяцев</span></div>
+          <div class="stat"><b>6 млн ₽</b><span>маркетинговый бюджет на год</span></div>
+          <div class="stat"><b>250</b><span>заявок арендаторов в месяц к М12</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 520 210" role="img" aria-label="Силуэт спортивного автомобиля">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b3b41"/>
+              <stop offset=".5" stop-color="#1b1b1f"/>
+              <stop offset="1" stop-color="#0c0c0e"/>
+            </linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fbbf24" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fbbf24" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="260" cy="186" rx="200" ry="16" fill="url(#glow)" opacity=".55"/>
+          <path d="M32 150 C 44 138, 74 132, 112 128 L 170 124 C 198 102, 226 90, 260 90 C 302 90, 332 102, 354 120 L 414 128 C 446 134, 464 142, 468 154 L 470 164 C 470 170, 466 174, 460 174 L 42 174 C 34 174, 30 168, 30 162 Z" fill="url(#body)"/>
+          <path d="M182 122 C 204 104, 228 96, 256 96 C 288 96, 312 106, 330 120 Z" fill="rgba(255,255,255,.07)"/>
+          <path d="M36 156 L 464 156" stroke="url(#line)" stroke-width="2"/>
+          <circle cx="150" cy="170" r="27" fill="#0a0a0b" stroke="rgba(251,191,36,.45)" stroke-width="2"/>
+          <circle cx="150" cy="170" r="11" fill="#26262b"/>
+          <circle cx="404" cy="170" r="27" fill="#0a0a0b" stroke="rgba(251,191,36,.45)" stroke-width="2"/>
+          <circle cx="404" cy="170" r="11" fill="#26262b"/>
+          <ellipse cx="44" cy="146" rx="10" ry="4" fill="rgba(251,191,36,.55)"/>
+        </svg>
+        <div class="hero-visual-cap">
+          <span>Спорткары · премиум-EV · события и контент</span>
+          <span class="mono">Москва</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗЮМЕ -->
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">01 · Резюме</span>
+        <h2>Главная идея: сузить нишу и добавить второй продукт роста</h2>
+        <p>Уходим от «премиум-проката вообще» к спорткарам и премиальным электромобилям для событий, съёмок и VIP-клиентов. Параллельно запускаем управление автомобилями владельцев — это даёт парк без закупки.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Сузить нишу</h3><p>Меньше конкурентов, выше чек, понятная аудитория. Спорткар и премиум-EV продаются не как транспорт, а как впечатление и кадр.</p></div>
+        <div class="card"><h3>Два продукта роста</h3><p>Аренда для клиентов и Rocket Fleet для владельцев авто. Инвест-парк ускоряет рост без капитальных вложений в покупку машин.</p></div>
+        <div class="card"><h3>Доверие как актив</h3><p>В инвест-управлении главный барьер — недоверие. Прозрачные договоры, страхование и отчётность становятся инструментом маркетинга.</p></div>
+      </div>
+      <div class="callout"><b>Позиционирование:</b> Rocket Drive — прокат спорткаров и премиальных электромобилей в Москве для событий и контента, а также управляющая компания для автомобилей владельцев.</div>
+    </div>
+  </section>
+
+  <!-- НИША -->
+  <section id="niche">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">02 · Ниша и позиционирование</span>
+        <h2>Пять вариантов ниши и один выбор</h2>
+        <p>Сравнение по спросу, марже и конкуренции. Выбранный вариант — B: спорткары и премиальные электромобили для событий и контента.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Вариант</th><th>Спрос</th><th>Маржа</th><th>Конкуренция</th><th>Вердикт</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A. Универсальный премиум</strong><br><span class="dim small">BMW, Mercedes, Range Rover для любых задач</span></td><td>Высокий</td><td>Средняя</td><td>Высокая</td><td><span class="badge b-bad">Не рекомендуем</span></td></tr>
+            <tr><td><strong>B. Спорткары для событий и контента</strong><br><span class="dim small">Porsche 911, Lamborghini, Ferrari для съёмок и праздников</span></td><td>Средний, высокий чек</td><td>Высокая</td><td>Низкая–средняя</td><td><span class="badge b-good">Ядро стратегии</span></td></tr>
+            <tr><td><strong>C. Премиальные электромобили</strong><br><span class="dim small">Porsche Taycan, Mercedes EQS, премиум-EV</span></td><td>Растёт</td><td>Средняя</td><td>Средняя</td><td><span class="badge b-mid">Дополнительная линейка</span></td></tr>
+            <tr><td><strong>D. VIP-трансфер с водителем</strong><br><span class="dim small">Премиум-авто с водителем для бизнеса и гостей</span></td><td>Стабильный</td><td>Средняя</td><td>Средняя</td><td><span class="badge b-mid">Пилот во 2-м квартале</span></td></tr>
+            <tr><td><strong>E. Инвест-парк под управлением</strong><br><span class="dim small">Владелец передаёт авто, мы сдаём и делимся доходом</span></td><td>Высокий интерес</td><td>Высокая</td><td>Низкая</td><td><span class="badge b-good">Второй столп</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card"><h3>Rocket Drive</h3><p>Аренда по дням и часам: онлайн-бронь, доставка к клиенту, договор и страхование.</p></div>
+        <div class="card"><h3>Rocket Shoot</h3><p>Пакет для контента: автомобиль, фотограф или видеограф, локация и свет.</p></div>
+        <div class="card"><h3>Rocket Fleet</h3><p>Инвест-программа: владельцы передают авто, мы управляем и отчитываемся.</p></div>
+      </div>
+      <p class="note">Оценки спроса и маржи — экспертные гипотезы для планирования, а не результаты замеров. Уточняются после аудита в первом квартале.</p>
+    </div>
+  </section>
+
+  <!-- АУДИТОРИЯ -->
+  <section id="audience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">03 · Целевая аудитория</span>
+        <h2>Две аудитории с разной логикой решения</h2>
+        <p>Арендатор решает за несколько дней, инвестор — за несколько недель. Поэтому каналы, аргументы и воронки у них разные.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Арендаторы</h3>
+          <ul class="list">
+            <li><b>Контент-креаторы, 25–35.</b> Нужен эффектный кадр, а не владение авто. Готовы платить за антураж и скорость.</li>
+            <li><b>Событийные клиенты, 25–45.</b> Свадьбы, юбилеи, предложения, презентации. Ценят надёжность и подачу в срок.</li>
+            <li><b>Состоятельные «тестеры», 30–50.</b> Пробуют автомобиль перед покупкой, важен статус и впечатление.</li>
+            <li><b>Корпоративные клиенты.</b> Отели, рестораны, event-агентства, дилеры. B2B с повторяемым спросом.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Инвесторы</h3>
+          <ul class="list">
+            <li><b>Владельцы 1–2 премиум-авто, 35–55.</b> Авто простаивает, расходы идут. Хотят доход без операционной работы.</li>
+            <li><b>Инвесторы с капиталом, 40–60.</b> Ищут альтернативу депозиту. Решают юридическая чистота и отчётность.</li>
+            <li><b>Компании с автопарками.</b> Лизинг, трейд-ин дилеров, корпоративные парки.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:16px">
+        <div class="card persona"><span class="tag">Арендатор</span><h4>Алина, 27</h4><p class="role">Контент-креатор</p><dl><div><dt>Боль</dt><dd>Нужен готовый кадр, покупать авто ради съёмок дорого</dd></div><div><dt>Ищет в</dt><dd>Instagram, YouTube, TikTok, рекомендации</dd></div></dl></div>
+        <div class="card persona"><span class="tag">Арендатор</span><h4>Максим, 34</h4><p class="role">Организатор событий</p><dl><div><dt>Боль</dt><dd>Клиенты хотят «вау», а авто часто недоступны</dd></div><div><dt>Ищет в</dt><dd>Яндекс, рекомендации агентств, Instagram</dd></div></dl></div>
+        <div class="card persona"><span class="tag">Инвестор</span><h4>Игорь, 45</h4><p class="role">Владелец Cayenne и AMG</p><dl><div><dt>Боль</dt><dd>Авто простаивает 70% времени, расходы растут</dd></div><div><dt>Ищет в</dt><dd>Telegram-клубы, закрытые сообщества</dd></div></dl></div>
+        <div class="card persona"><span class="tag">Инвестор</span><h4>Елена, 52</h4><p class="role">Инвестор с капиталом</p><dl><div><dt>Боль</dt><dd>Недоверие к схемам, нужен юридически чистый продукт</dd></div><div><dt>Ищет в</dt><dd>Деловые СМИ, подкасты, личные рекомендации</dd></div></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНКУРЕНТЫ -->
+  <section id="competitors">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">04 · Конкурентный анализ</span>
+        <h2>Ландшафт рынка Москвы</h2>
+        <p>Прямых системных игроков в нише спорткаров для контента почти нет. Конкуренция идёт фрагментарно — частниками и небольшими прокатами.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Группа</th><th>Сильные стороны</th><th>Слабые стороны</th><th>Наш ответ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Федеральные сети</strong><br><span class="dim small">Sixt, Hertz, Avis</span></td><td>Бренд, сеть офисов, аэропорты</td><td>Масс-премиум, нет спорткаров и контент-пакетов</td><td>Эмоциональный сервис и готовые пакеты под событие</td></tr>
+            <tr><td><strong>Локальные премиум-прокаты</strong></td><td>Широкий выбор, гибкие цены</td><td>Непрозрачные условия, нестабильное качество</td><td>Единый стандарт, публичные условия, договор</td></tr>
+            <tr><td><strong>Каршеринг</strong><br><span class="dim small">Делимобиль, Яндекс Драйв</span></td><td>Низкая цена, плотная сеть</td><td>Масс-сегмент, нет премиума и событий</td><td>Не конкурируем ценой — продаём впечатление</td></tr>
+            <tr><td><strong>Объявления и P2P</strong><br><span class="dim small">Авито, Drom, частники</span></td><td>Охват, низкие цены</td><td>Нет сервиса, договора и защиты от рисков</td><td>Управление «под ключ» с договором и отчётами</td></tr>
+            <tr><td><strong>Управляющие компании</strong></td><td>Готовая модель для владельцев</td><td>Слабое доверие, нет открытой отчётности</td><td>Юридическая чистота, страхование, кейсы</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card"><h3>Вывод 1</h3><p>Спорткары для контента обслуживаются фрагментарно — можно занять лидерство по качеству сервиса.</p></div>
+        <div class="card"><h3>Вывод 2</h3><p>Инвест-управление есть, но доверие низкое. Прозрачность и отчётность дают преимущество.</p></div>
+        <div class="card"><h3>Вывод 3</h3><p>С каршерингом не конкурируем ценой: фокус на пакетах, событиях и персональном сервисе.</p></div>
+      </div>
+      <p class="note">Названия компаний приведены как примеры групп игроков. Полный аудит сайтов, цен и отзывов выполняется в первом квартале.</p>
+    </div>
+  </section>
+
+  <!-- МАРКЕТИНГ -->
+  <section id="marketing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">05 · Комплекс маркетинга</span>
+        <h2>Маркетинг-микс 7P и две воронки</h2>
+        <p>Продукт, цена, каналы, продвижение, люди, процессы и доказательства. Для арендаторов и инвесторов — отдельные пути до сделки.</p>
+      </div>
+      <div class="grid-4" style="grid-template-columns:repeat(4,1fr)">
+        <div class="card"><h3>Product</h3><p>Аренда спорткаров и премиум-EV, пакеты Rocket Shoot и Rocket Event, управление авто владельцев.</p></div>
+        <div class="card"><h3>Price</h3><p>Тарифы по дням, пакеты с фиксированной стоимостью, для инвесторов — разделение дохода по договору.</p></div>
+        <div class="card"><h3>Place</h3><p>Сайт с онлайн-бронью, Telegram-бот, доставка авто клиенту, шоурум в премиум-локации.</p></div>
+        <div class="card"><h3>Promotion</h3><p>Яндекс Директ, VK и Telegram Ads, блогеры, PR, реферальная программа, партнёрства.</p></div>
+        <div class="card"><h3>People</h3><p>Персональный менеджер инвестора, ассистенты событий, водители-инструкторы для спорткаров.</p></div>
+        <div class="card"><h3>Process</h3><p>CRM с единой воронкой, ежемесячная отчётность владельцам, чек-листы осмотра авто.</p></div>
+        <div class="card"><h3>Proof</h3><p>Отзывы, видео, кейсы доходности с согласия владельцев, КАСКО, упоминания в медиа.</p></div>
+        <div class="card accent"><h3>Главный принцип</h3><p>Ни одного обещания гарантированной доходности. Только модель, факты и документы.</p></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Воронка арендатора</h3>
+          <ol class="list">
+            <li><b>Охват:</b> реклама, блогеры, SEO, партнёры</li>
+            <li><b>Интерес:</b> страница авто, фото, видео, отзывы</li>
+            <li><b>Заявка:</b> форма на сайте, Telegram, звонок</li>
+            <li><b>Бронь:</b> подтверждение за 30 минут, оплата онлайн</li>
+            <li><b>Повтор:</b> CRM-рассылки и реферальная программа</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Воронка инвестора</h3>
+          <ol class="list">
+            <li><b>Доверие:</b> кейсы, PR, закрытые встречи</li>
+            <li><b>Заявка:</b> форма Rocket Fleet с данными об авто</li>
+            <li><b>Оценка:</b> бесплатный расчёт и осмотр автомобиля</li>
+            <li><b>Встреча:</b> презентация, юрист, ответы на вопросы</li>
+            <li><b>Договор:</b> передача авто, отчёты, рекомендации</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section id="kpi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">06 · Метрики</span>
+        <h2>KPI и ориентиры на 6 и 12 месяцев</h2>
+        <p>Плановые значения для контроля стратегии. Пересматриваются после первых 100 контактов и первых аренд.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Метрика</th><th>Через 6 месяцев</th><th>Через 12 месяцев</th></tr></thead>
+          <tbody>
+            <tr><td>Заявки арендаторов в месяц</td><td>150</td><td><strong>250</strong></td></tr>
+            <tr><td>Конверсия заявка → бронь</td><td>25%</td><td><strong>30%</strong></td></tr>
+            <tr><td>CAC арендатора</td><td>≤ 4 000 ₽</td><td><strong>≤ 3 500 ₽</strong></td></tr>
+            <tr><td>Заявки инвесторов в месяц</td><td>15</td><td><strong>25</strong></td></tr>
+            <tr><td>Конверсия заявка → встреча</td><td>50%</td><td><strong>60%</strong></td></tr>
+            <tr><td>Конверсия встреча → договор</td><td>20%</td><td><strong>25%</strong></td></tr>
+            <tr><td>CAC инвестора</td><td>≤ 60 000 ₽</td><td><strong>≤ 50 000 ₽</strong></td></tr>
+            <tr><td>Автомобилей в инвест-программе</td><td>8</td><td><strong>20</strong></td></tr>
+            <tr><td>Загрузка парка</td><td>55%</td><td><strong>65%</strong></td></tr>
+            <tr><td>Доля повторных арендаторов</td><td>20%</td><td><strong>30%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЮДЖЕТ -->
+  <section id="budget">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">07 · Распределение бюджета</span>
+        <h2>6 000 000 ₽ на 12 месяцев</h2>
+        <p>Основные вложения — в платный трафик и лидген инвесторов. Бюджет нарастает по кварталам вместе с подтверждённой конверсией.</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div class="bars" aria-label="Структура бюджета">
+          <div class="bar-row"><div class="bar-top"><span>Performance-реклама</span><b>1 500 000 ₽ · 25%</b></div><div class="bar"><i style="width:75%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Лидген инвесторов</span><b>840 000 ₽ · 14%</b></div><div class="bar"><i style="width:42%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Креаторы и блогеры</span><b>780 000 ₽ · 13%</b></div><div class="bar"><i style="width:39%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>SEO и контент</span><b>720 000 ₽ · 12%</b></div><div class="bar"><i style="width:36%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Партнёрства и события</span><b>720 000 ₽ · 12%</b></div><div class="bar"><i style="width:36%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Сайт, CRM, аналитика</span><b>480 000 ₽ · 8%</b></div><div class="bar"><i style="width:24%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Фото- и видеопродакшн</span><b>480 000 ₽ · 8%</b></div><div class="bar"><i style="width:24%"></i></div></div>
+          <div class="bar-row"><div class="bar-top"><span>Резерв на тесты</span><b>480 000 ₽ · 8%</b></div><div class="bar"><i style="width:24%"></i></div></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <h3>Логика бюджета</h3>
+            <p>Сначала инфраструктура: сайт, CRM, контент-кит и юридическая модель. Затем масштабирование каналов, которые подтвердили конверсию. Неэффективные связки переносятся в резерв.</p>
+          </div>
+          <div class="card accent"><h3>Окупаемость</h3><p>При чеке 25 000 ₽ в сутки и загрузке 55% один автомобиль приносит около 418 000 ₽ выручки в месяц. Это позволяет финансировать маркетинг из операционного потока.</p></div>
+        </div>
+      </div>
+      <div class="quarters">
+        <div class="quarter"><div class="q">Q1 · месяцы 1–3</div><div class="v mono">900 000 ₽</div><div class="p">15% бюджета</div><div class="d">Аудит, юридическая модель, сайт, CRM, контент-кит</div></div>
+        <div class="quarter"><div class="q">Q2 · месяцы 4–6</div><div class="v mono">1 500 000 ₽</div><div class="p">25% бюджета</div><div class="d">Запуск рекламы, блогеры, партнёрства, первые кейсы</div></div>
+        <div class="quarter"><div class="q">Q3 · месяцы 7–9</div><div class="v mono">1 800 000 ₽</div><div class="p">30% бюджета</div><div class="d">Масштабирование, PR, реферальная программа</div></div>
+        <div class="quarter"><div class="q">Q4 · месяцы 10–12</div><div class="v mono">1 800 000 ₽</div><div class="p">30% бюджета</div><div class="d">B2B-клиенты, удержание, рост инвест-парка</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГРАФИК -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">08 · График реализации</span>
+        <h2>План на 12 месяцев</h2>
+        <p>Пять направлений работ, вехи и меры по рискам. Полосы на диаграмме показывают период активности.</p>
+      </div>
+      <div class="gantt">
+        <div class="gantt-inner">
+          <div class="gantt-head">
+            <span class="dim small">Направление и задача</span>
+            <div class="months">
+              <span>М1</span><span>М2</span><span>М3</span><span>М4</span><span>М5</span><span>М6</span>
+              <span>М7</span><span>М8</span><span>М9</span><span>М10</span><span>М11</span><span>М12</span>
+            </div>
+          </div>
+
+          <div class="g-group"><h4>Стратегия</h4>
+            <div class="g-row"><div class="g-label">Аудит рынка и конкурентов</div><div class="g-track"><span class="g-bar" style="grid-column:1/2"></span></div></div>
+            <div class="g-row"><div class="g-label">Юридическая модель инвест-программы</div><div class="g-track"><span class="g-bar" style="grid-column:1/3"></span></div></div>
+            <div class="g-row"><div class="g-label">Позиционирование и айдентика</div><div class="g-track"><span class="g-bar" style="grid-column:1/3"></span></div></div>
+          </div>
+
+          <div class="g-group"><h4>Продукт и технологии</h4>
+            <div class="g-row"><div class="g-label">Сайт с онлайн-бронированием</div><div class="g-track"><span class="g-bar" style="grid-column:2/4"></span></div></div>
+            <div class="g-row"><div class="g-label">CRM и сквозная аналитика</div><div class="g-track"><span class="g-bar" style="grid-column:2/4"></span></div></div>
+            <div class="g-row"><div class="g-label">Фото- и видеоконтент-кит парка</div><div class="g-track"><span class="g-bar" style="grid-column:2/4"></span></div></div>
+          </div>
+
+          <div class="g-group"><h4>Трафик и контент</h4>
+            <div class="g-row"><div class="g-label">Performance-реклама</div><div class="g-track"><span class="g-bar" style="grid-column:3/13"></span></div></div>
+            <div class="g-row"><div class="g-label">SEO и блог</div><div class="g-track"><span class="g-bar" style="grid-column:3/13"></span></div></div>
+            <div class="g-row"><div class="g-label">Блогеры и коллаборации</div><div class="g-track"><span class="g-bar" style="grid-column:4/13"></span></div></div>
+          </div>
+
+          <div class="g-group"><h4>Инвесторы</h4>
+            <div class="g-row"><div class="g-label">Пилот инвест-программы: 5–7 авто</div><div class="g-track"><span class="g-bar" style="grid-column:3/5"></span></div></div>
+            <div class="g-row"><div class="g-label">Закрытые встречи, нетворкинг, PR</div><div class="g-track"><span class="g-bar" style="grid-column:5/13"></span></div></div>
+          </div>
+
+          <div class="g-group"><h4>Партнёрства и B2B</h4>
+            <div class="g-row"><div class="g-label">Отели, рестораны, event-агентства</div><div class="g-track"><span class="g-bar" style="grid-column:4/13"></span></div></div>
+            <div class="g-row"><div class="g-label">Реферальная программа</div><div class="g-track"><span class="g-bar" style="grid-column:7/13"></span></div></div>
+            <div class="g-row"><div class="g-label">Корпоративные клиенты</div><div class="g-track"><span class="g-bar" style="grid-column:8/13"></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="milestones">
+        <div class="mile"><b>М1</b><span>Утверждены позиционирование, юридическая модель и бюджет</span></div>
+        <div class="mile"><b>М3</b><span>Сайт и CRM запущены, контент-кит готов, пилот 5–7 авто</span></div>
+        <div class="mile"><b>М6</b><span>150 заявок арендаторов и 15 заявок инвесторов в месяц</span></div>
+        <div class="mile"><b>М9</b><span>Реферальная программа и первые B2B-договоры</span></div>
+        <div class="mile"><b>М12</b><span>250 заявок в месяц, 20 авто в парке, загрузка 65%</span></div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead><tr><th>Риск</th><th>Мера</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Правовые риски инвест-модели</strong></td><td>Договор доверительного управления, юрист до запуска рекламы, никаких обещаний гарантированной доходности</td></tr>
+            <tr><td><strong>Репутационные риски</strong></td><td>КАСКО и ОСАГО на весь парк, депозит, фотофиксация, регламент ответственности</td></tr>
+            <tr><td><strong>Сезонность</strong></td><td>Зимой — корпоративы и новогодние события, летом — свадьбы и съёмки</td></tr>
+            <tr><td><strong>Зависимость от одного канала</strong></td><td>Диверсификация по 5+ каналам, реферальная программа, партнёрства</td></tr>
+            <tr><td><strong>Доступность авто</strong></td><td>Лизинг-партнёры, рост инвест-парка, закупка под конкретные заказы</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИНВЕСТОРЫ -->
+  <section id="investors">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">09 · Презентация для владельцев авто</span>
+        <h2>Rocket Fleet: восемь слайдов для встречи</h2>
+        <p>Листайте стрелками или точками. Кнопка «Все слайды» раскрывает презентацию целиком — удобно для печати и отправки PDF.</p>
+      </div>
+
+      <div class="deck" id="deck">
+        <div class="deck-top no-print">
+          <span class="t" id="deckCounter">Слайд 1 из 8</span>
+          <div class="deck-controls">
+            <div class="deck-dots" id="deckDots" role="tablist" aria-label="Слайды презентации"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="deckPrev" aria-label="Предыдущий слайд">←</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="deckNext" aria-label="Следующий слайд">→</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="deckToggle">Все слайды</button>
+          </div>
+        </div>
+
+        <article class="slide is-active">
+          <span class="slide-kicker">Rocket Fleet · инвест-презентация</span>
+          <h3>Ваш автомобиль работает. Вы занимаетесь своей жизнью.</h3>
+          <p>Rocket Drive берёт на себя клиентов, сервис, страховые случаи и отчётность. Вы получаете долю от выручки и прозрачный отчёт каждый месяц.</p>
+          <div class="slide-grid" style="grid-template-columns:repeat(4,1fr)">
+            <div class="card"><h3>1–2 ч</h3><p>в сутки загружен типичный частный премиум-автомобиль</p></div>
+            <div class="card"><h3>3</h3><p>формата сотрудничества на выбор владельца</p></div>
+            <div class="card"><h3>65%</h3><p>пример доли владельца от выручки аренды</p></div>
+            <div class="card"><h3>20</h3><p>автомобилей в инвест-парке — цель на год</p></div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">01 · Проблема</span>
+          <h3>Премиальный автомобиль простаивает и дешевеет</h3>
+          <p>Машина используется пару часов в день, а расходы идут постоянно: страховка, обслуживание, стоянка, амортизация.</p>
+          <div class="slide-grid three">
+            <div class="card"><h3>Стоит без дела</h3><p>Гараж, паркинг, дача — загрузка 5–10% времени</p></div>
+            <div class="card"><h3>Съедает бюджет</h3><p>КАСКО, ТО и стоянка не зависят от пробега</p></div>
+            <div class="card"><h3>Сдача — это работа</h3><p>Реклама, показы, проверка клиентов, споры и риски</p></div>
+          </div>
+          <p class="note">Оценка загрузки — экспертная гипотеза. На встрече показываем фактические данные по парку.</p>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">02 · Решение</span>
+          <h3>Управляющая компания для вашего автомобиля</h3>
+          <div class="slide-grid">
+            <div class="card"><h3>Что делаете вы</h3><ul class="list"><li>Передаёте автомобиль по договору</li><li>Раз в месяц смотрите отчёт и получаете выплату</li><li>Согласовываете график личного пользования</li></ul></div>
+            <div class="card"><h3>Что делаем мы</h3><ul class="list"><li>Маркетинг и поток заявок</li><li>Проверка арендаторов и договоры</li><li>Выдача, мойка, сервис, ТО</li><li>Страховые случаи и ущерб</li><li>Ежемесячная отчётность</li></ul></div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">03 · Форматы</span>
+          <h3>Три способа заработать на автомобиле</h3>
+          <div class="slide-grid three">
+            <div class="card"><h3>Доверительное управление</h3><p>Авто остаётся вашей собственностью. Доход делим по договору, например 65/35 в пользу владельца.</p><p class="dim small">Для тех, кто хочет пассивный доход</p></div>
+            <div class="card"><h3>Фиксированная аренда</h3><p>Мы арендуем авто у вас от 6 месяцев и платим фиксированную сумму. Простой берём на себя.</p><p class="dim small">Для тех, кому нужна предсказуемость</p></div>
+            <div class="card"><h3>Партнёрство</h3><p>Софинансирование или выкуп авто под конкретные заказы. Условия индивидуальны.</p><p class="dim small">Для инвесторов с капиталом и дилеров</p></div>
+          </div>
+          <p class="note">Доли и суммы — пример для обсуждения, а не публичная оферта. Условия фиксируются договором.</p>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">04 · Экономика</span>
+          <h3>Посчитайте на своём автомобиле</h3>
+          <p>Двигайте ползунки — пересчёт происходит сразу. Значения по умолчанию соответствуют консервативному сценарию.</p>
+          <div class="calc">
+            <div class="calc-panel">
+              <h4>Параметры</h4>
+              <label class="field"><span class="fl"><span>Стоимость автомобиля</span><b data-out="carValue">12 000 000 ₽</b></span>
+                <input type="range" data-calc="carValue" min="3000000" max="60000000" step="500000" value="12000000">
+                <input type="number" data-calc="carValue" min="3000000" max="60000000" step="500000" value="12000000"></label>
+              <label class="field"><span class="fl"><span>Ставка аренды в сутки</span><b data-out="dailyRate">25 000 ₽</b></span>
+                <input type="range" data-calc="dailyRate" min="8000" max="90000" step="1000" value="25000">
+                <input type="number" data-calc="dailyRate" min="8000" max="90000" step="1000" value="25000"></label>
+              <label class="field"><span class="fl"><span>Загрузка</span><b data-out="utilization">55%</b></span>
+                <input type="range" data-calc="utilization" min="20" max="85" step="1" value="55">
+                <input type="number" data-calc="utilization" min="20" max="85" step="1" value="55"></label>
+            </div>
+            <div class="calc-panel">
+              <h4>Условия и сравнение</h4>
+              <label class="field"><span class="fl"><span>Доля владельца</span><b data-out="ownerShare">65%</b></span>
+                <input type="range" data-calc="ownerShare" min="40" max="80" step="1" value="65">
+                <input type="number" data-calc="ownerShare" min="40" max="80" step="1" value="65"></label>
+              <label class="field"><span class="fl"><span>Расходы владельца в месяц</span><b data-out="ownerCosts">45 000 ₽</b></span>
+                <input type="range" data-calc="ownerCosts" min="0" max="200000" step="5000" value="45000">
+                <input type="number" data-calc="ownerCosts" min="0" max="200000" step="5000" value="45000"></label>
+              <label class="field"><span class="fl"><span>Ставка депозита для сравнения</span><b data-out="depositRate">16%</b></span>
+                <input type="range" data-calc="depositRate" min="5" max="25" step="1" value="16">
+                <input type="number" data-calc="depositRate" min="5" max="25" step="1" value="16"></label>
+            </div>
+          </div>
+          <div class="results" style="margin-top:12px">
+            <div class="res"><span>Выручка парка в месяц</span><b data-out="revenue">—</b></div>
+            <div class="res"><span>Суток в аренде</span><b data-out="days">—</b></div>
+            <div class="res hi"><span>Чистыми владельцу в месяц</span><b data-out="net">—</b></div>
+            <div class="res"><span>Годовая доходность к стоимости авто</span><b data-out="yield">—</b></div>
+          </div>
+          <div class="compare" data-out="compare">—</div>
+          <p class="note">Расчёт модельный, не является офертой или гарантией доходности. Не учитывает налоги, ремонт после ДТП, сезонность и простои.</p>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">05 · Риски</span>
+          <h3>Управляем рисками системно</h3>
+          <div class="slide-grid">
+            <div class="card"><h3>Повреждение авто</h3><p>КАСКО и ОСАГО на весь парк, депозит, фото- и видеофиксация, экспертиза ущерба.</p></div>
+            <div class="card"><h3>Угон и мошенничество</h3><p>Проверка документов и стажа, телематика, лимиты пробега и географии.</p></div>
+            <div class="card"><h3>Простой и сезонность</h3><p>События, контент, B2B и долгосрочная аренда в низкий сезон.</p></div>
+            <div class="card"><h3>Юридические вопросы</h3><p>Договор с ответственностью сторон и порядком ремонта, проверка юристом.</p></div>
+            <div class="card"><h3>Прозрачность расчётов</h3><p>Ежемесячный отчёт: брони, выручка, расходы и выплата владельцу.</p></div>
+            <div class="card accent"><h3>Честное ограничение</h3><p>Мы не обещаем гарантированную доходность. Показываем модель и факты, решение — за владельцем.</p></div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">06 · Почему мы</span>
+          <h3>Четыре шага до первой выплаты</h3>
+          <div class="slide-grid">
+            <div class="card"><h3>01 · Знакомство</h3><p>40 минут: обсуждаем автомобиль, цели и ожидания по доходу.</p></div>
+            <div class="card"><h3>02 · Расчёт и проверка</h3><p>Считаем модель, проверяем документы, состояние и страховку.</p></div>
+            <div class="card"><h3>03 · Договор и передача</h3><p>Фиксируем условия, фотофиксируем состояние, подключаем к броням.</p></div>
+            <div class="card"><h3>04 · Работа и отчёты</h3><p>Сдаём авто, обслуживаем, ежемесячно отчитываемся и выплачиваем долю.</p></div>
+          </div>
+          <p class="note">К встрече полезно подготовить ПТС, СТС, страховку и данные об обслуживании. Если авто в лизинге — контакты лизинговой компании.</p>
+        </article>
+
+        <article class="slide">
+          <span class="slide-kicker">07 · Вопросы</span>
+          <h3>Отвечаем прямо</h3>
+          <div class="slide-grid">
+            <div class="card"><h3>Вы гарантируете доход?</h3><p>Нет. Мы показываем модель, историю загрузки и отчётность, а решение принимает владелец.</p></div>
+            <div class="card"><h3>Кто платит за ремонт?</h3><p>Порядок фиксируется договором: КАСКО и ТО — владелец, ущерб по вине арендатора — депозит и страховая.</p></div>
+            <div class="card"><h3>Можно ли пользоваться авто?</h3><p>Да, при согласовании графика. Автомобиль остаётся вашей собственностью.</p></div>
+            <div class="card"><h3>Какое авто подходит?</h3><p>Спорткары, премиальные седаны и SUV, премиум-EV. Обычно 2020 года и новее, с КАСКО.</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВОРОНКА -->
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">10 · Воронка кандидатов</span>
+        <h2>Учёт владельцев автомобилей</h2>
+        <p>Добавляйте найденные контакты, меняйте этап и фиксируйте следующий шаг. Данные хранятся в этом браузере.</p>
+      </div>
+
+      <div class="demo-note">
+        <span class="ico">◈</span>
+        <span><b>Демо-режим без сервера.</b> Записи сохраняются в localStorage браузера и никуда не отправляются. Чтобы показать воронку на встрече, нажмите «Добавить примеры». Кнопка «Экспорт» выгружает данные в JSON-файл.</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><b id="statTotal">0</b><span>всего в базе</span></div>
+        <div class="stat"><b id="statActive">0</b><span>в работе</span></div>
+        <div class="stat"><b id="statMeetings">0</b><span>встречи и проверка</span></div>
+        <div class="stat"><b id="statSigned">0</b><span>подписан договор</span></div>
+        <div class="stat"><b id="statConv">0%</b><span>конверсия в договор</span></div>
+      </div>
+
+      <div class="toolbar no-print">
+        <button class="chip is-on" type="button" data-filter="active">В работе</button>
+        <button class="chip" type="button" data-filter="all">Все</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost btn-sm" type="button" id="seedProspects">Добавить примеры</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="exportProspects">Экспорт</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clearProspects">Очистить</button>
+      </div>
+
+      <form class="form-card no-print" id="prospectForm" style="margin-bottom:18px">
+        <h3>Новый кандидат</h3>
+        <p>Минимум — имя и канал. Остальное можно дополнить после первого контакта.</p>
+        <div class="form-grid">
+          <label><span class="lbl">Имя или компания *</span><input name="name" required maxlength="120" placeholder="Игорь, владелец Cayenne"></label>
+          <label><span class="lbl">Контакт</span><input name="contact" maxlength="200" placeholder="@telegram или телефон"></label>
+          <label><span class="lbl">Автомобиль</span><input name="carInfo" maxlength="160" placeholder="Porsche Cayenne, 2022"></label>
+          <label><span class="lbl">Стоимость авто</span>
+            <select name="carValue">
+              <option value="">Не указано</option>
+              <option>до 10 млн ₽</option>
+              <option>10–20 млн ₽</option>
+              <option>20–40 млн ₽</option>
+              <option>от 40 млн ₽</option>
+            </select>
+          </label>
+          <label><span class="lbl">Канал</span>
+            <select name="source">
+              <option>Автоклуб / Telegram-чат</option>
+              <option>Детейлинг или тюнинг</option>
+              <option>Автоподборщик</option>
+              <option>Дилер / трейд-ин</option>
+              <option>Лизинговая компания</option>
+              <option>Страховой агент</option>
+              <option>Блогер</option>
+              <option>Рекомендация клиента</option>
+              <option>Деловое сообщество</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label><span class="lbl">Оценка, 0–10</span><input name="score" type="number" min="0" max="10" value="5"></label>
+          <label><span class="lbl">Следующий шаг</span><input name="nextStep" maxlength="400" placeholder="Написать в Telegram, отправить расчёт"></label>
+          <label><span class="lbl">Дата шага</span><input name="nextDate" type="date"></label>
+          <label class="full"><span class="lbl">Заметки</span><input name="notes" maxlength="2000" placeholder="Есть КАСКО, готов на встречу"></label>
+        </div>
+        <p class="msg" id="prospectMsg" role="status"></p>
+        <button class="btn btn-primary" type="submit" style="margin-top:14px">Сохранить в воронку</button>
+      </form>
+
+      <div id="prospectList" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ЗАЯВКИ -->
+  <section id="leads">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">11 · Заявки</span>
+        <h2>Формы для арендаторов и владельцев авто</h2>
+        <p>Проверьте, как выглядит путь клиента: заявка сохраняется локально и появляется в списке ниже.</p>
+      </div>
+
+      <div class="demo-note">
+        <span class="ico">◈</span>
+        <span><b>Без отправки на сервер.</b> В реальном проекте эти формы уходят в CRM и на почту через backend. Здесь данные остаются в браузере — удобно для демонстрации интерфейса и логики.</span>
+      </div>
+
+      <div class="grid-2">
+        <form class="form-card" id="renterForm" novalidate>
+          <h3>Хочу арендовать</h3>
+          <p>Подберём автомобиль и рассчитаем стоимость под задачу.</p>
+          <div class="form-grid">
+            <label><span class="lbl">Имя *</span><input name="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+            <label><span class="lbl">Телефон *</span><input name="phone" type="tel" required maxlength="30" placeholder="+7 900 000-00-00"></label>
+            <label class="full"><span class="lbl">Email</span><input name="email" type="email" maxlength="200" placeholder="name@example.com"></label>
+            <label><span class="lbl">Тип автомобиля</span>
+              <select name="carType"><option value="">Выберите</option><option>Спорткар / суперкар</option><option>Премиум-электромобиль</option><option>Люксовый седан или SUV</option><option>Нужна консультация</option></select>
+            </label>
+            <label><span class="lbl">Цель аренды</span>
+              <select name="purpose"><option value="">Выберите</option><option>Событие</option><option>Съёмка контента</option><option>Тест-драйв перед покупкой</option><option>Другое</option></select>
+            </label>
+            <label><span class="lbl">Дата начала</span><input name="dateFrom" type="date"></label>
+            <label><span class="lbl">Дата окончания</span><input name="dateTo" type="date"></label>
+            <label class="full"><span class="lbl">Комментарий</span><textarea name="message" maxlength="2000" placeholder="Пожелания по времени, маршруту, стилю съёмки"></textarea></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных для связи по заявке.</span></label>
+          <p class="msg" id="renterMsg" role="status"></p>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+
+        <form class="form-card" id="investorForm" novalidate>
+          <h3>Хочу сдать авто под управление</h3>
+          <p>Рассчитаем модель дохода и пригласим на встречу.</p>
+          <div class="form-grid">
+            <label><span class="lbl">Имя *</span><input name="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+            <label><span class="lbl">Телефон *</span><input name="phone" type="tel" required maxlength="30" placeholder="+7 900 000-00-00"></label>
+            <label class="full"><span class="lbl">Email</span><input name="email" type="email" maxlength="200" placeholder="name@example.com"></label>
+            <label><span class="lbl">Марка, модель, год *</span><input name="carInfo" required maxlength="160" placeholder="Porsche 911 Carrera, 2022"></label>
+            <label><span class="lbl">Стоимость авто</span>
+              <select name="carValue"><option value="">Выберите</option><option>до 10 млн ₽</option><option>10–20 млн ₽</option><option>20–40 млн ₽</option><option>от 40 млн ₽</option></select>
+            </label>
+            <label class="full"><span class="lbl">Комментарий</span><textarea name="message" maxlength="2000" placeholder="Сколько авто, есть ли кредит или лизинг, пожелания по доходности"></textarea></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных для связи по заявке.</span></label>
+          <p class="msg" id="investorMsg" role="status"></p>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+
+      <div class="saved">
+        <div class="saved-head">
+          <h4>Сохранённые заявки · <span id="leadsCount">0</span></h4>
+          <div class="toolbar" style="margin:0">
+            <button class="btn btn-ghost btn-sm" type="button" id="exportLeads">Экспорт</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="clearLeads">Очистить</button>
+          </div>
+        </div>
+        <div class="saved-list" id="leadsList" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ДЕМО -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">12 · О демо-версии</span>
+        <h2>Что работает без сервера, а что требует backend</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Работает прямо в браузере</h3>
+          <ul class="list">
+            <li>Вся презентация, калькулятор и график</li>
+            <li>Формы с проверкой полей и локальным сохранением</li>
+            <li>Воронка кандидатов, этапы, экспорт в JSON</li>
+            <li>Ссылка «Поделиться» и печать в PDF</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>Требует сервера в реальном проекте</h3>
+          <ul class="list">
+            <li><b>Отправка заявок в CRM и на почту</b> — нужен backend или сервис форм</li>
+            <li><b>Общая база для команды</b> — вместо localStorage нужна база данных</li>
+            <li><b>Загрузка файлов и фото автомобилей</b> — требуется хранилище</li>
+            <li><b>Онлайн-оплата брони</b> — платёжный сервис и сервер</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout"><b>Простой вариант для демонстрации:</b> откройте файл в браузере и показывайте интерфейс на реальных данных. Когда понадобится сбор заявок, подключите любой сервис форм или небольшой backend — вёрстка и логика уже готовы.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <b>Rocket Drive</b> · маркетинговая стратегия и инвест-модель · Москва<br>
+      Демонстрационная версия. Цифры бюджета, доходности и конверсий — модельные допущения, а не гарантии.
+    </div>
+    <div>
+      Контакты для замены: +7 (___) ___-__-__ · @rocketdrive · hello@rocketdrive.ru<br>
+      Информация не является инвестиционной рекомендацией или офертой.
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛКА ПОДЕЛИТЬСЯ -->
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+  <div class="modal-card" style="position:relative">
+    <button class="icon-btn modal-close" type="button" id="shareClose" aria-label="Закрыть">✕</button>
+    <h3 id="shareTitle">Поделиться демонстрацией</h3>
+    <p>Скопируйте адрес страницы или отправьте приглашение коллегам. Файл можно открыть с диска или разместить на любом статическом хостинге.</p>
+    <label class="field" style="margin-top:14px">
+      <span class="lbl">Ссылка</span>
+      <input id="shareUrl" type="text" readonly aria-label="Ссылка на страницу">
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" id="copyLink">Скопировать ссылку</button>
+      <button class="btn btn-ghost" type="button" id="copyInvite">Скопировать приглашение</button>
+      <button class="btn btn-ghost" type="button" id="webShare">Поделиться…</button>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-ghost btn-sm" id="tgLink" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-ghost btn-sm" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost btn-sm" id="mailLink">Email</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-print>Скачать PDF</button>
+    </div>
+    <p class="note">Если файл открыт локально, в поле будет путь вида file:///… — для отправки коллегам разместите файл на хостинге и пришлите ссылку на него.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Утилиты ---------- */
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var rub = function(n){
+    return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(n)) + " ₽";
+  };
+  var esc = function(str){
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+  var fmtDate = function(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
+  };
+
+  function store(key, fallback){
+    try{
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+  function save(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch(e){ return false; }
+  }
+
+  var toastTimer;
+  function toast(text){
+    var el = $("#toast");
+    if(!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  function download(filename, data){
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+
+  /* ---------- Печать ---------- */
+  $$("[data-print]").forEach(function(btn){
+    btn.addEventListener("click", function(){ window.print(); });
+  });
+
+  /* ---------- Навигация: подсветка активного раздела ---------- */
+  var navLinks = $$("[data-nav]");
+  var sections = navLinks.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  function highlightNav(){
+    var pos = window.scrollY + 110;
+    var current = sections[0];
+    sections.forEach(function(sec){ if(sec && sec.offsetTop <= pos) current = sec; });
+    navLinks.forEach(function(a){
+      a.classList.toggle("is-active", current && a.getAttribute("href") === "#" + current.id);
+    });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ highlightNav(); ticking = false; });
+  }, { passive: true });
+  highlightNav();
+
+  /* ---------- Презентация (слайды) ---------- */
+  var deck = $("#deck");
+  var slides = $$(".slide", deck);
+  var dotsWrap = $("#deckDots");
+  var counter = $("#deckCounter");
+  var current = 0;
+
+  slides.forEach(function(_, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "Слайд " + (i + 1));
+    b.addEventListener("click", function(){ showSlide(i); });
+    dotsWrap.appendChild(b);
+  });
+  var dots = $$("button", dotsWrap);
+
+  function showSlide(i){
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle("is-active", k === current); });
+    dots.forEach(function(d, k){ d.classList.toggle("is-on", k === current); });
+    counter.textContent = "Слайд " + (current + 1) + " из " + slides.length;
+  }
+  $("#deckPrev").addEventListener("click", function(){ showSlide(current - 1); });
+  $("#deckNext").addEventListener("click", function(){ showSlide(current + 1); });
+
+  var toggleBtn = $("#deckToggle");
+  toggleBtn.addEventListener("click", function(){
+    var open = deck.classList.toggle("deck-open");
+    toggleBtn.textContent = open ? "Один слайд" : "Все слайды";
+    if(!open) showSlide(current);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(deck.classList.contains("deck-open")) return;
+    var rect = deck.getBoundingClientRect();
+    var visible = rect.top < window.innerHeight * 0.7 && rect.bottom > 0;
+    if(!visible) return;
+    if(e.key === "ArrowRight"){ showSlide(current + 1); }
+    if(e.key === "ArrowLeft"){ showSlide(current - 1); }
+  });
+  showSlide(0);
+
+  /* ---------- Калькулятор ---------- */
+  var calc = {
+    carValue: 12000000, dailyRate: 25000, utilization: 55,
+    ownerShare: 65, ownerCosts: 45000, depositRate: 16
+  };
+  var limits = {
+    carValue: [3000000, 60000000], dailyRate: [8000, 90000],
+    utilization: [20, 85], ownerShare: [40, 80],
+    ownerCosts: [0, 200000], depositRate: [5, 25]
+  };
+
+  function renderCalc(){
+    var days = 30.4 * calc.utilization / 100;
+    var revenue = days * calc.dailyRate;
+    var gross = revenue * calc.ownerShare / 100;
+    var net = gross - calc.ownerCosts;
+    var annual = net * 12;
+    var yld = calc.carValue > 0 ? annual / calc.carValue * 100 : 0;
+    var deposit = calc.carValue * (calc.depositRate / 100) / 12;
+    var diff = net - deposit;
+
+    $$("[data-out]").forEach(function(el){
+      var key = el.getAttribute("data-out");
+      var map = {
+        carValue: rub(calc.carValue),
+        dailyRate: rub(calc.dailyRate) + " / сут",
+        utilization: calc.utilization + "%",
+        ownerShare: calc.ownerShare + "%",
+        ownerCosts: rub(calc.ownerCosts),
+        depositRate: calc.depositRate + "%",
+        revenue: rub(revenue),
+        days: days.toFixed(1).replace(".", ",") + " сут",
+        net: rub(net),
+        yield: yld.toFixed(1).replace(".", ",") + "%",
+        annual: rub(annual),
+        deposit: rub(deposit)
+      };
+      if(map[key] !== undefined) el.textContent = map[key];
+      if(key === "compare"){
+        el.innerHTML = "Банковский депозит под " + calc.depositRate + "% даёт около <b>" + rub(deposit) +
+          "</b> в месяц при той же сумме. Разница с моделью аренды — <b>" + (diff >= 0 ? "+" : "") +
+          rub(diff) + "</b> в месяц, но аренда несёт риски, требует времени и не гарантирует доход.";
+      }
+    });
+  }
+
+  $$("[data-calc]").forEach(function(input){
+    input.addEventListener("input", function(){
+      var key = input.getAttribute("data-calc");
+      var lim = limits[key];
+      var val = parseFloat(input.value);
+      if(isNaN(val)) return;
+      val = Math.min(lim[1], Math.max(lim[0], val));
+      calc[key] = val;
+      $$('[data-calc="' + key + '"]').forEach(function(other){
+        if(other !== input) other.value = val;
+      });
+      renderCalc();
+    });
+  });
+  renderCalc();
+
+  /* ---------- Заявки ---------- */
+  var LEADS_KEY = "rd_demo_leads_v1";
+  var leads = store(LEADS_KEY, []);
+  var leadEls = {
+    list: $("#leadsList"), count: $("#leadsCount")
+  };
+  var PHONE = /^[+0-9\s()\-]{10,20}$/;
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function leadLabel(type){ return type === "investor" ? "Инвестор" : "Арендатор"; }
+
+  function renderLeads(){
+    if(!leadEls.list) return;
+    leadEls.count.textContent = leads.length;
+    if(!leads.length){
+      leadEls.list.innerHTML = '<div class="empty"><b>Заявок пока нет</b>Заполните любую форму выше — запись появится здесь.</div>';
+      return;
+    }
+    leadEls.list.innerHTML = leads.slice(0, 12).map(function(l){
+      var extra = [];
+      if(l.details){
+        Object.keys(l.details).forEach(function(k){
+          if(l.details[k]) extra.push(l.details[k]);
+        });
+      }
+      return '<div class="saved-item">' +
+        '<div><span class="badge ' + (l.type === "investor" ? "b-mid" : "b-info") + '">' + leadLabel(l.type) + '</span> ' +
+        '<strong>' + esc(l.name) + '</strong>' +
+        '<div class="dim small">' + esc(l.phone) + (l.email ? " · " + esc(l.email) : "") + '</div>' +
+        (extra.length ? '<div class="dim small">' + esc(extra.join(" · ")) + '</div>' : "") +
+        '<div class="t">' + fmtDate(l.at) + '</div></div>' +
+        '<button class="icon-btn" type="button" data-lead-del="' + l.id + '" aria-label="Удалить заявку">✕</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function handleLeadForm(form, type, msgEl){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var data = {};
+      Array.prototype.forEach.call(new FormData(form).entries(), function(pair){
+        data[pair[0]] = typeof pair[1] === "string" ? pair[1].trim() : "";
+      });
+
+      var error = "";
+      if((data.name || "").length < 2) error = "Укажите имя.";
+      else if(!PHONE.test(data.phone || "")) error = "Укажите корректный телефон.";
+      else if(data.email && !EMAIL.test(data.email)) error = "Некорректный email.";
+      else if(type === "investor" && !data.carInfo) error = "Укажите марку, модель и год автомобиля.";
+      else if(!data.consent) error = "Нужно согласие на обработку данных.";
+
+      msgEl.className = "msg";
+      if(error){
+        msgEl.textContent = error;
+        msgEl.classList.add("err");
+        return;
+      }
+
+      var details = {};
+      ["carType","purpose","dateFrom","dateTo","carInfo","carValue"].forEach(function(k){
+        if(data[k]) details[k] = data[k];
+      });
+
+      leads.unshift({
+        id: Date.now() + Math.random().toString(16).slice(2, 6),
+        type: type,
+        name: data.name,
+        phone: data.phone,
+        email: data.email || "",
+        details: details,
+        message: data.message || "",
+        at: new Date().toISOString()
+      });
+      save(LEADS_KEY, leads);
+      form.reset();
+      msgEl.textContent = type === "investor"
+        ? "Заявка сохранена. В реальном проекте она ушла бы в CRM и на почту."
+        : "Заявка сохранена. В реальном проекте менеджер получил бы уведомление.";
+      msgEl.classList.add("ok");
+      renderLeads();
+      toast("Заявка добавлена в демо-базу");
+    });
+  }
+
+  handleLeadForm($("#renterForm"), "renter", $("#renterMsg"));
+  handleLeadForm($("#investorForm"), "investor", $("#investorMsg"));
+
+  leadEls.list.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-lead-del]");
+    if(!btn) return;
+    leads = leads.filter(function(l){ return String(l.id) !== btn.getAttribute("data-lead-del"); });
+    save(LEADS_KEY, leads);
+    renderLeads();
+    toast("Заявка удалена");
+  });
+
+  $("#exportLeads").addEventListener("click", function(){
+    download("rocket-drive-leads.json", leads);
+    toast("Файл с заявками скачан");
+  });
+  $("#clearLeads").addEventListener("click", function(){
+    if(!leads.length) return toast("Заявок нет");
+    if(!confirm("Удалить все сохранённые заявки?")) return;
+    leads = [];
+    save(LEADS_KEY, leads);
+    renderLeads();
+    toast("Заявки очищены");
+  });
+
+  /* ---------- Воронка кандидатов ---------- */
+  var PROS_KEY = "rd_demo_prospects_v1";
+  var prospects = store(PROS_KEY, []);
+  var prospectFilter = "active";
+
+  var STAGES = {
+    found: "Найден", contacted: "Написали", replied: "Ответил",
+    meeting: "Встреча", due_diligence: "Проверка авто",
+    signed: "Договор", declined: "Отказ"
+  };
+  var HINTS = {
+    found: "Есть контакт и данные об авто, первое касание ещё не сделано",
+    contacted: "Сообщение отправлено, ждём ответа",
+    replied: "Готов обсуждать условия — отправляем расчёт и презентацию",
+    meeting: "Назначена встреча или звонок на 30–40 минут",
+    due_diligence: "Проверяем автомобиль и документы, готовим договор",
+    signed: "Автомобиль в парке, идут ежемесячные отчёты",
+    declined: "Отказ — фиксируем причину и дату повторного касания"
+  };
+  var ACTIVE = ["found", "contacted", "replied", "meeting", "due_diligence"];
+
+  function renderProspects(){
+    var list = $("#prospectList");
+    var active = prospects.filter(function(p){ return ACTIVE.indexOf(p.stage) !== -1; });
+    var meetings = prospects.filter(function(p){ return p.stage === "meeting" || p.stage === "due_diligence"; }).length;
+    var signed = prospects.filter(function(p){ return p.stage === "signed"; }).length;
+
+    $("#statTotal").textContent = prospects.length;
+    $("#statActive").textContent = active.length;
+    $("#statMeetings").textContent = meetings;
+    $("#statSigned").textContent = signed;
+    $("#statConv").textContent = prospects.length ? Math.round(signed / prospects.length * 100) + "%" : "0%";
+
+    var visible = prospects.filter(function(p){
+      return prospectFilter === "all" || ACTIVE.indexOf(p.stage) !== -1;
+    });
+
+    if(!visible.length){
+      list.innerHTML = '<div class="empty"><b>' + (prospects.length ? "В этом фильтре пусто" : "Воронка пока пустая") +
+        '</b>Добавьте первого кандидата или нажмите «Добавить примеры», чтобы показать этапы на встрече.</div>';
+      return;
+    }
+
+    list.innerHTML = visible.map(function(p){
+      var options = Object.keys(STAGES).map(function(key){
+        return '<option value="' + key + '"' + (p.stage === key ? " selected" : "") + ">" + STAGES[key] + "</option>";
+      }).join("");
+      var meta = [p.carInfo, p.carValue, p.contact].filter(Boolean).join(" · ") || "Данные не заполнены";
+      return '<article class="prospect" data-id="' + p.id + '">' +
+        '<div class="prospect-top"><div>' +
+          '<h4>' + esc(p.name) + ' <span class="badge b-info">оценка ' + (p.score || 0) + "/10</span></h4>" +
+          '<p class="meta">' + esc(meta) + '</p>' +
+          '<p class="dim small">Канал: ' + esc(p.source || "Другое") + '</p>' +
+        '</div><div class="prospect-actions">' +
+          '<select data-stage aria-label="Этап кандидата">' + options + '</select>' +
+          '<button class="icon-btn" type="button" data-del aria-label="Удалить кандидата">✕</button>' +
+        '</div></div>' +
+        '<p class="dim small">' + HINTS[p.stage] + '</p>' +
+        '<div class="prospect-next">' +
+          '<input data-next value="' + esc(p.nextStep || "") + '" placeholder="Следующий шаг" aria-label="Следующий шаг">' +
+          '<input type="date" data-date value="' + esc(p.nextDate || "") + '" aria-label="Дата следующего шага">' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  $("#prospectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var form = e.currentTarget;
+    var data = {};
+    Array.prototype.forEach.call(new FormData(form).entries(), function(pair){
+      data[pair[0]] = typeof pair[1] === "string" ? pair[1].trim() : "";
+    });
+    if((data.name || "").length < 2){
+      var m = $("#prospectMsg");
+      m.className = "msg err"; m.textContent = "Укажите имя или компанию.";
+      return;
+    }
+    var score = parseInt(data.score, 10);
+    prospects.unshift({
+      id: Date.now() + Math.random().toString(16).slice(2, 6),
+      name: data.name,
+      contact: data.contact || "",
+      carInfo: data.carInfo || "",
+      carValue: data.carValue || "",
+      source: data.source || "Другое",
+      stage: "found",
+      score: isNaN(score) ? 0 : Math.max(0, Math.min(10, score)),
+      nextStep: data.nextStep || "",
+      nextDate: data.nextDate || "",
+      notes: data.notes || ""
+    });
+    save(PROS_KEY, prospects);
+    form.reset();
+    form.elements.score.value = 5;
+    var ok = $("#prospectMsg");
+    ok.className = "msg ok"; ok.textContent = "Кандидат добавлен в воронку.";
+    renderProspects();
+    toast("Кандидат добавлен");
+  });
+
+  $("#prospectList").addEventListener("change", function(e){
+    var card = e.target.closest(".prospect");
+    if(!card) return;
+    var id = card.getAttribute("data-id");
+    var p = prospects.filter(function(x){ return String(x.id) === id; })[0];
+    if(!p) return;
+    if(e.target.hasAttribute("data-stage")){
+      p.stage = e.target.value;
+    } else if(e.target.hasAttribute("data-next")){
+      p.nextStep = e.target.value;
+    } else if(e.target.hasAttribute("data-date")){
+      p.nextDate = e.target.value;
+    } else { return; }
+    save(PROS_KEY, prospects);
+    renderProspects();
+  });
+
+  $("#prospectList").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-del]");
+    if(!btn) return;
+    var card = btn.closest(".prospect");
+    prospects = prospects.filter(function(p){ return String(p.id) !== card.getAttribute("data-id"); });
+    save(PROS_KEY, prospects);
+    renderProspects();
+    toast("Кандидат удалён");
+  });
+
+  $$("[data-filter]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      prospectFilter = chip.getAttribute("data-filter");
+      $$("[data-filter]").forEach(function(c){ c.classList.toggle("is-on", c === chip); });
+      renderProspects();
+    });
+  });
+
+  $("#seedProspects").addEventListener("click", function(){
+    var demo = [
+      { name: "Игорь, Cayenne и AMG", contact: "@igor_cars", carInfo: "Porsche Cayenne, 2022", carValue: "10–20 млн ₽", source: "Автоклуб / Telegram-чат", stage: "meeting", score: 9, nextStep: "Встреча в четверг, показать парк" },
+      { name: "Елена, инвестор", contact: "+7 900 000-00-00", carInfo: "Porsche 911 Carrera, 2021", carValue: "20–40 млн ₽", source: "Деловое сообщество", stage: "replied", score: 8, nextStep: "Отправить расчёт и презентацию" },
+      { name: "Автосервис «Север»", contact: "@service_sever", carInfo: "Несколько премиум-авто", carValue: "от 40 млн ₽", source: "Автоподборщик", stage: "contacted", score: 7, nextStep: "Позвонить после 15:00" },
+      { name: "Дилерский центр", contact: "partners@dealer.example", carInfo: "Трейд-ин парк", carValue: "20–40 млн ₽", source: "Дилер / трейд-ин", stage: "found", score: 6, nextStep: "Отправить предложение по email" }
+    ];
+    demo.forEach(function(d){
+      prospects.unshift(Object.assign({
+        id: Date.now() + Math.random().toString(16).slice(2, 6),
+        nextDate: "", notes: ""
+      }, d));
+    });
+    save(PROS_KEY, prospects);
+    renderProspects();
+    toast("Добавлены примеры кандидатов");
+  });
+
+  $("#exportProspects").addEventListener("click", function(){
+    download("rocket-drive-prospects.json", prospects);
+    toast("Файл с воронкой скачан");
+  });
+
+  $("#clearProspects").addEventListener("click", function(){
+    if(!prospects.length) return toast("Воронка пустая");
+    if(!confirm("Удалить всех кандидатов?")) return;
+    prospects = [];
+    save(PROS_KEY, prospects);
+    renderProspects();
+    toast("Воронка очищена");
+  });
+
+  /* ---------- Поделиться ---------- */
+  var modal = $("#shareModal");
+  var shareUrlInput = $("#shareUrl");
+  var invite = "Посмотрите демонстрацию Rocket Drive — стратегия проката спорткаров и инвест-модель в Москве: аудитория, конкуренты, бюджет и экономика. Открывается в браузере без регистрации.";
+
+  function currentUrl(){
+    return window.location.href.indexOf("file:") === 0
+      ? "index.html (файл открыт локально)"
+      : window.location.href;
+  }
+
+  function openShare(){
+    var url = currentUrl();
+    shareUrlInput.value = url;
+    $("#tgLink").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(invite);
+    $("#waLink").href = "https://wa.me/?text=" + encodeURIComponent(invite + " " + url);
+    $("#mailLink").href = "mailto:?subject=" + encodeURIComponent("Rocket Drive — демонстрация стратегии") +
+      "&body=" + encodeURIComponent(invite + "\n" + url);
+    $("#webShare").hidden = !(navigator.share);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ shareUrlInput.select(); }, 50);
+  }
+  function closeShare(){
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  $$("[data-share]").forEach(function(b){ b.addEventListener("click", openShare); });
+  $("#shareClose").addEventListener("click", closeShare);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeShare(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !modal.hidden) closeShare(); });
+
+  $("#copyLink").addEventListener("click", function(){
+    var value = currentUrl();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(function(){ toast("Ссылка скопирована"); }, function(){ toast("Скопируйте ссылку из поля"); });
+    } else {
+      shareUrlInput.select();
+      document.execCommand("copy");
+      toast("Ссылка скопирована");
+    }
+  });
+
+  $("#copyInvite").addEventListener("click", function(){
+    var value = invite + "\n" + currentUrl();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(function(){ toast("Приглашение скопировано"); }, function(){ toast("Не удалось скопировать"); });
+    } else {
+      shareUrlInput.value = value;
+      shareUrlInput.select();
+      document.execCommand("copy");
+      toast("Приглашение скопировано");
+    }
+  });
+
+  $("#webShare").addEventListener("click", function(){
+    if(!navigator.share) return;
+    navigator.share({ title: "Rocket Drive — демонстрация", text: invite, url: window.location.href }).catch(function(){});
+  });
+
+  /* ---------- Старт ---------- */
+  renderLeads();
+  renderProspects();
+})();
+</script>
+</body>
+</html>
